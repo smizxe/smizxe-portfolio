@@ -3,50 +3,35 @@
 @tailwind utilities;
 
 /*
-  Yangai — Editorial / Swiss design tokens.
-  Light "paper" is the default theme; dark is a full sibling theme.
-  Colors are stored as "R G B" triplets so Tailwind alpha utilities work
-  (e.g. text-ink/60, border-ink/10).
+  Yangai: screenprinted street-festival flyer.
+  Cream riso paper, ink, flat gouache fields, lime pills. Dark theme is the same
+  flyer pasted on a night hoarding: paper and ink swap, the gouache stays.
+  Paper/ink tokens are "R G B" triplets so Tailwind alpha utilities work.
 */
 :root {
-  --paper: 244 243 239;        /* #F4F3EF cool off-white */
-  --paper-raised: 251 250 248; /* #FBFAF8 */
-  --ink: 20 20 20;             /* #141414 near-black */
-  --muted: 90 87 82;           /* #5A5752 */
-  --line: 20 20 20;            /* hairlines use this with low alpha */
-  --accent: 229 72 31;         /* #E5481F signal vermillion */
-  --accent-fg: 255 255 255;
-  --cobalt: 36 51 204;         /* #2433CC ultramarine — second poster block color */
+  --paper: 243 237 224;       /* #F3EDE0 riso cream */
+  --paper-deep: 231 221 200;  /* #E7DDC8 the older poster underneath */
+  --card: 255 253 248;        /* #FFFDF8 the white ticket panel */
+  --ink: 17 17 17;            /* #111111 */
+  --muted: 74 68 60;          /* #4A443C */
+  --line: 17 17 17;
+  --speck: 243 237 224;       /* paper showing through the ink */
 }
 
 :root[data-theme='dark'] {
-  --paper: 13 13 15;           /* #0D0D0F warm off-black */
-  --paper-raised: 23 23 26;    /* #17171A */
-  --ink: 242 241 237;          /* #F2F1ED off-white */
-  --muted: 156 151 143;        /* #9C978F */
-  --line: 242 241 237;
-  --accent: 255 90 44;         /* #FF5A2C brighter vermillion for dark */
-  --accent-fg: 255 255 255;
-  --cobalt: 74 92 255;         /* #4A5CFF brighter ultramarine for dark */
-}
-
-/* Force a dark token scope on a single section (used for the Story glow band),
-   independent of the global theme. Custom properties inherit, so children using
-   the tokens render dark within this subtree. */
-.theme-dark {
-  --paper: 13 13 15;
-  --paper-raised: 23 23 26;
-  --ink: 242 241 237;
-  --muted: 156 151 143;
-  --line: 242 241 237;
-  --accent: 255 90 44;
-  --accent-fg: 255 255 255;
-  --cobalt: 74 92 255;
+  --paper: 22 19 15;          /* #16130F night hoarding */
+  --paper-deep: 34 29 23;
+  --card: 34 30 25;           /* #221E19 */
+  --ink: 243 237 224;
+  --muted: 190 180 163;
+  --line: 243 237 224;
+  --speck: 22 19 15;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: rgb(var(--ink)) rgb(var(--paper-deep));
   }
 
   body {
@@ -57,6 +42,19 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.4s ease, color 0.4s ease;
+    caret-color: #ee1f8a;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--paper-deep));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--ink));
+    border: 3px solid rgb(var(--paper-deep));
+    border-radius: 999px;
   }
 
   * {
@@ -73,64 +71,179 @@
   }
 
   ::selection {
-    background-color: rgb(var(--accent));
-    color: rgb(var(--accent-fg));
+    background-color: #ee1f8a;
+    color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--accent));
-    outline-offset: 2px;
+    outline: 3px solid #7b57f0;
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
 @layer components {
-  /* Editorial section shell */
   .shell {
-    @apply mx-auto w-full max-w-shell px-6 md:px-10 lg:px-14;
+    @apply mx-auto w-full max-w-shell px-5 md:px-10 lg:px-14;
   }
 
-  /* Small uppercase eyebrow — used at most 3x across the page */
-  .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.28em] text-muted;
+  /* Ultra-bold poster caps. */
+  .caps {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    /* Vietnamese caps stack marks above the cap height (Ẩ, Ề, Ỗ): the line
+       needs that room or the marks collide with the line above. */
+    line-height: 1.34;
   }
 
-  /* Hairline divider */
-  .hairline {
-    @apply border-ink/10;
+  /* Riso ink: the letter's flat colour with paper specks breaking through it.
+     Set --c on the element (defaults to ink). */
+  .riso {
+    --c: rgb(var(--ink));
+    /* background-clip:text only paints inside the box; pad it so stacked
+       diacritics above the caps are painted too, without moving the layout. */
+    padding-top: 0.42em;
+    margin-top: -0.42em;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+    background-color: var(--c);
+    background-image: var(--speckle);
+    background-size: 220px 220px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
   }
 
-  /* Form primitives (reskinned, same field names/logic) */
+  /* Paper specks breaking through a flat gouache field: lay it over the field,
+     under the content. Reads as screenprint, not vector. */
+  .speckle {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--speckle-field);
+    background-size: 260px 260px;
+  }
+
+  /* Subline reversed on a black brush stroke. */
+  .brush {
+    position: relative;
+    display: inline-block;
+    padding: 0.7em 1.6em;
+    color: var(--brush-ink);
+    isolation: isolate;
+  }
+  .brush::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--brush) center / 100% 100% no-repeat;
+  }
+
+  /* A strip of masking tape holding a pasted flyer. */
+  .tape::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 96px;
+    height: 28px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(243, 237, 224, 0.72);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    z-index: 3;
+  }
+  :root[data-theme='dark'] .tape::before {
+    background: rgba(243, 237, 224, 0.35);
+  }
+
+  /* Form primitives on the white ticket panel. */
   .field {
-    @apply w-full border border-ink/15 bg-paper-raised px-4 py-3 text-[15px] text-ink
-      placeholder:text-muted/70 transition-colors;
-  }
-  .field:focus {
-    @apply border-accent outline-none;
+    @apply w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-muted;
   }
   select.field {
-    @apply appearance-none pr-10;
+    @apply appearance-none pr-8;
+  }
+  .field[aria-invalid='true']::placeholder {
+    color: #b32e0c;
+  }
+  :root[data-theme='dark'] .field[aria-invalid='true']::placeholder {
+    color: #f4451e;
   }
   textarea.field {
     @apply leading-7;
   }
-
   .field-label {
-    @apply text-[13px] font-medium tracking-wide text-muted;
+    @apply text-[13px] font-bold text-ink;
+  }
+
+  .pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#111] bg-zest px-6 py-3.5 text-[15px] font-extrabold uppercase tracking-[0.02em] text-[#111]
+      transition-[transform,background-color,box-shadow] duration-200 ease-out;
+    box-shadow: 0 3px 10px rgba(17, 17, 17, 0.18);
+  }
+  .pill:hover {
+    transform: translateY(-2px) rotate(-1.5deg);
+    box-shadow: 0 8px 18px rgba(17, 17, 17, 0.22);
+  }
+  .pill:active {
+    transform: translateY(0) rotate(0);
+  }
+  .pill:disabled {
+    @apply cursor-not-allowed opacity-60;
+    transform: none;
+  }
+
+  .pill-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3.5 text-[15px] font-extrabold uppercase tracking-[0.02em] text-ink
+      transition-colors duration-200 hover:bg-ink hover:text-paper;
   }
 }
 
-/* Slow GPU-only drift for the hero line-field (one transform per layer).
-   Translate + rotate so the movement is clearly visible; the constant scale
-   overscan keeps the field covering the edges through the whole sweep. */
-@keyframes bg-pan-a {
-  0% { transform: translate3d(-4%, -2%, 0) rotate(-2.5deg) scale(1.22); }
-  50% { transform: translate3d(4%, 2%, 0) rotate(2.5deg) scale(1.22); }
-  100% { transform: translate3d(-4%, -2%, 0) rotate(-2.5deg) scale(1.22); }
+:root {
+  --speckle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.953 0 0 0 0 0.929 0 0 0 0 0.878 13 0 0 0 -9.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 80' preserveAspectRatio='none'%3E%3Cpath fill='%23111' d='M14 18 L40 9 L92 12 L130 6 L190 10 L240 4 L300 9 L352 5 L410 11 L462 6 L520 10 L566 7 L590 16 L584 30 L596 44 L586 58 L594 70 L560 74 L510 71 L470 77 L420 72 L360 76 L300 71 L250 77 L196 72 L140 76 L90 71 L44 75 L10 68 L18 56 L4 44 L16 32 L6 22 Z'/%3E%3C/svg%3E");
+  --brush-ink: #f3ede0;
+  --speckle-field: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.953 0 0 0 0 0.929 0 0 0 0 0.878 14 0 0 0 -9.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --brush-accent: #c9e250;
 }
-@keyframes bg-pan-b {
-  0% { transform: translate3d(4%, 2%, 0) rotate(2deg) scale(1.26); }
-  50% { transform: translate3d(-4%, -2%, 0) rotate(-2deg) scale(1.26); }
-  100% { transform: translate3d(4%, 2%, 0) rotate(2deg) scale(1.26); }
+:root[data-theme='dark'] {
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 80' preserveAspectRatio='none'%3E%3Cpath fill='%23F3EDE0' d='M14 18 L40 9 L92 12 L130 6 L190 10 L240 4 L300 9 L352 5 L410 11 L462 6 L520 10 L566 7 L590 16 L584 30 L596 44 L586 58 L594 70 L560 74 L510 71 L470 77 L420 72 L360 76 L300 71 L250 77 L196 72 L140 76 L90 71 L44 75 L10 68 L18 56 L4 44 L16 32 L6 22 Z'/%3E%3C/svg%3E");
+  --brush-ink: #111;
+  --speckle-field: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.086 0 0 0 0 0.075 0 0 0 0 0.059 14 0 0 0 -9.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --brush-accent: #3a7d1e;
+  --speckle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.086 0 0 0 0 0.075 0 0 0 0 0.059 13 0 0 0 -9.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* The big word's letters flip in on load, one after another. */
+@keyframes letter-flip {
+  0% {
+    transform: perspective(600px) rotateX(-95deg) translateY(30%);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(600px) rotateX(0) translateY(0);
+    opacity: 1;
+  }
+}
+.letter-flip {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: letter-flip 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 12s linear infinite;
 }
 
 /* Lenis smooth scroll (recommended base styles) */
@@ -142,8 +255,7 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-/* Theme toggle circular wipe: let the JS clip-path animation drive the reveal
-   instead of the default cross-fade. */
+/* Theme toggle circular wipe */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -156,7 +268,6 @@ html.lenis body {
   z-index: 2;
 }
 
-/* Reduced motion: collapse everything that moves */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

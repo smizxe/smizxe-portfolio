@@ -1,58 +1,63 @@
 'use client';
 
+import { Browser, DeviceMobile, Robot } from '@phosphor-icons/react';
+import { motion, useReducedMotion } from 'motion/react';
+
 import type { Dict } from '../../data/i18n';
-import { Reveal } from '../motion/Reveal';
-import { MaskText } from '../motion/MaskText';
+import { PaperStrip } from '../flyer/TornEdge';
+import { Confetti, OldPoster } from '../flyer/Collage';
 
 interface ServicesProps {
   t: Dict;
 }
 
-export function Services({ t }: ServicesProps) {
-  return (
-    <section id="services" className="shell py-24 md:py-36">
-      <Reveal>
-        <p className="eyebrow">{t.services.label}</p>
-        <MaskText
-          text={t.services.title}
-          className="mt-5 max-w-[20ch] font-display text-[clamp(2.1rem,5vw,4rem)] font-bold leading-[1] tracking-[-0.035em] text-ink"
-        />
-        <p className="mt-6 max-w-[58ch] text-[16px] leading-7 text-muted">{t.services.description}</p>
-      </Reveal>
+/* Each service is a torn strip pasted across the wall in its own flat colour. */
+const STRIPS = [
+  { color: 'text-tangerine', ink: 'text-[#111]', sub: 'text-[#111]/80', rot: -1.4, Icon: Browser, shift: 'md:mr-[8%]' },
+  { color: 'text-grape', ink: 'text-[#F3EDE0]', sub: 'text-[#F3EDE0]/85', rot: 1.1, Icon: DeviceMobile, shift: 'md:ml-[10%]' },
+  { color: 'text-grass', ink: 'text-[#111]', sub: 'text-[#111]/80', rot: -0.8, Icon: Robot, shift: 'md:mr-[4%] md:ml-[3%]' },
+];
 
-      <ul className="mt-14 border-t border-ink/12">
-        {t.services.items.map((item, i) => {
-          const chip = [
-            'bg-accent text-accent-fg',
-            'bg-cobalt text-white',
-            'bg-ink text-paper',
-          ][i % 3];
-          return (
-            <Reveal
-              as="li"
-              key={item.title}
-              delay={i * 0.06}
-              className="group block border-b border-ink/12"
-            >
-              <div className="grid grid-cols-12 items-start gap-4 py-8 transition-colors md:gap-8 md:py-12">
-                <span className="col-span-2 md:col-span-1">
-                  <span
-                    className={`inline-flex h-9 w-9 items-center justify-center font-mono text-[13px] font-bold ${chip}`}
-                  >
-                    {String(i + 1).padStart(2, '0')}
+export function Services({ t }: ServicesProps) {
+  const reduce = useReducedMotion();
+  return (
+    <section id="services" className="relative overflow-hidden bg-paper py-20 md:py-32">
+      <Confetti seed={5} />
+      <OldPoster word="WEB APP" color="#7B57F0" seed={201} rotate={6} className="right-[-24%] top-[3%] hidden h-[220px] w-[40%] md:block" />
+      <div className="shell relative">
+        <h2 className="caps max-w-[16ch] text-[clamp(2.4rem,6vw,5.4rem)]">
+          <span className="riso">{t.services.title}</span>
+        </h2>
+        <p className="mt-5 max-w-[60ch] text-[17px] leading-8 text-muted">{t.services.description}</p>
+
+        <ul className="mt-14 flex flex-col gap-6 md:mt-20 md:gap-4">
+          {t.services.items.map((item, i) => {
+            const s = STRIPS[i % STRIPS.length];
+            const Icon = s.Icon;
+            return (
+              <motion.li
+                key={item.title}
+                initial={reduce ? false : { y: 18, rotate: s.rot * 2.5 }}
+                whileInView={{ y: 0, rotate: s.rot }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                style={{ rotate: s.rot }}
+                className={`relative ${s.shift}`}
+              >
+                <PaperStrip seed={40 + i * 7} className={s.color} />
+                <span className="speckle" />
+                <div className="relative grid items-center gap-4 px-6 py-8 md:grid-cols-[auto_1fr_minmax(0,34ch)] md:gap-10 md:px-12 md:py-10">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full border-[2.5px] border-[#111] bg-[#FFFDF8] text-[#111] md:h-16 md:w-16">
+                    <Icon size={30} weight="bold" />
                   </span>
-                </span>
-                <h3 className="col-span-10 font-display text-[clamp(1.5rem,3.4vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink transition-colors group-hover:text-accent md:col-span-5">
-                  {item.title}
-                </h3>
-                <p className="col-span-12 max-w-[52ch] text-[15px] leading-7 text-muted md:col-span-6 md:text-[16px]">
-                  {item.description}
-                </p>
-              </div>
-            </Reveal>
-          );
-        })}
-      </ul>
+                  <h3 className={`caps text-[clamp(2rem,4.6vw,4.2rem)] ${s.ink}`}>{item.title}</h3>
+                  <p className={`text-[16px] font-medium leading-7 ${s.sub}`}>{item.description}</p>
+                </div>
+              </motion.li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }

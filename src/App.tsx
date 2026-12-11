@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import { i18n, type Dict, type Lang } from './data/i18n';
 import { SmoothScroll } from './components/motion/SmoothScroll';
 import { GrainOverlay } from './components/ui/grain-overlay';
+import { Marquee } from './components/flyer/Marquee';
+import { TornEdge } from './components/flyer/TornEdge';
 import { Nav } from './components/sections/Nav';
 import { Hero } from './components/sections/Hero';
 import { Services } from './components/sections/Services';
@@ -17,9 +19,48 @@ import { Footer } from './components/sections/Footer';
 
 type Theme = 'light' | 'dark';
 
+/**
+ * Writes two custom properties on <html> that the flyer art reads:
+ * --mx (-1..1, cursor x) tilts stickers, --sy (scroll px) drives collage parallax.
+ * One listener each, rAF-batched; skipped under reduced motion.
+ */
+function useFlyerMotion() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.documentElement;
+    let frame = 0;
+    let mx = 0;
+    let sy = 0;
+    const flush = () => {
+      frame = 0;
+      root.style.setProperty('--mx', mx.toFixed(3));
+      root.style.setProperty('--sy', String(sy));
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(flush);
+    };
+    const onMove = (e: PointerEvent) => {
+      mx = (e.clientX / window.innerWidth) * 2 - 1;
+      queue();
+    };
+    const onScroll = () => {
+      sy = Math.min(window.scrollY, 1400);
+      queue();
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+}
+
 function App() {
   const [lang, setLang] = useState<Lang>('vi');
   const [theme, setTheme] = useState<Theme>('light');
+  useFlyerMotion();
 
   // Language: query param wins, then browser preference. (Behavior preserved.)
   // Synced after mount so the SSR markup and first client render match (no hydration mismatch).
@@ -98,7 +139,14 @@ function App() {
       <GrainOverlay />
       <Nav t={t} lang={lang} setLang={setLang} theme={theme} toggleTheme={toggleTheme} />
       <main>
-        <Hero t={t} />
+        <Hero t={t} lang={lang} />
+        <div className="relative bg-grape text-[#F3EDE0]">
+          <span className="speckle" />
+          <Marquee words={t.flyer.marquee} />
+        </div>
+        <div className="bg-paper">
+          <TornEdge seed={15} flip className="text-grape" />
+        </div>
         <Services t={t} />
         <Work t={t} />
         <Story t={t} />

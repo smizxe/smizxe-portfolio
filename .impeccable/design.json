@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:05:45.219Z",
+  "title": "Design System: Yangai",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Riso Cream",
+        "canonical": "oklch(94.7% 0.018 86.1)",
+        "tonalRamp": [
+          "oklch(15% 0.008 86.1)",
+          "oklch(25% 0.012 86.1)",
+          "oklch(36% 0.016 86.1)",
+          "oklch(47% 0.018 86.1)",
+          "oklch(58% 0.018 86.1)",
+          "oklch(70% 0.017 86.1)",
+          "oklch(82% 0.013 86.1)",
+          "oklch(95% 0.008 86.1)"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Older Poster",
+        "canonical": "oklch(90.0% 0.030 85.6)",
+        "tonalRamp": [
+          "oklch(15% 0.012 85.6)",
+          "oklch(25% 0.020 85.6)",
+          "oklch(36% 0.026 85.6)",
+          "oklch(47% 0.029 85.6)",
+          "oklch(58% 0.030 85.6)",
+          "oklch(70% 0.028 85.6)",
+          "oklch(82% 0.022 85.6)",
+          "oklch(95% 0.012 85.6)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Ticket White",
+        "canonical": "oklch(99.4% 0.007 88.6)",
+        "tonalRamp": [
+          "oklch(15% 0.003 88.6)",
+          "oklch(25% 0.005 88.6)",
+          "oklch(36% 0.006 88.6)",
+          "oklch(47% 0.007 88.6)",
+          "oklch(58% 0.007 88.6)",
+          "oklch(70% 0.006 88.6)",
+          "oklch(82% 0.005 88.6)",
+          "oklch(95% 0.003 88.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Print Ink",
+        "canonical": "oklch(17.8% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(25% 0.000 89.9)",
+          "oklch(36% 0.000 89.9)",
+          "oklch(47% 0.000 89.9)",
+          "oklch(58% 0.000 89.9)",
+          "oklch(70% 0.000 89.9)",
+          "oklch(82% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Pencil Brown",
+        "canonical": "oklch(39.0% 0.015 75.2)",
+        "tonalRamp": [
+          "oklch(15% 0.006 75.2)",
+          "oklch(25% 0.010 75.2)",
+          "oklch(36% 0.013 75.2)",
+          "oklch(47% 0.015 75.2)",
+          "oklch(58% 0.015 75.2)",
+          "oklch(70% 0.014 75.2)",
+          "oklch(82% 0.011 75.2)",
+          "oklch(95% 0.006 75.2)"
+        ]
+      },
+      "tangerine": {
+        "role": "primary",
+        "displayName": "Tangerine Gouache",
+        "canonical": "oklch(70.1% 0.201 44.8)",
+        "tonalRamp": [
+          "oklch(15% 0.082 44.8)",
+          "oklch(25% 0.134 44.8)",
+          "oklch(36% 0.174 44.8)",
+          "oklch(47% 0.196 44.8)",
+          "oklch(58% 0.201 44.8)",
+          "oklch(70% 0.184 44.8)",
+          "oklch(82% 0.147 44.8)",
+          "oklch(95% 0.082 44.8)"
+        ]
+      },
+      "magenta": {
+        "role": "primary",
+        "displayName": "Festival Magenta",
+        "canonical": "oklch(62.6% 0.243 357.0)",
+        "tonalRamp": [
+          "oklch(15% 0.099 357.0)",
+          "oklch(25% 0.162 357.0)",
+          "oklch(36% 0.210 357.0)",
+          "oklch(47% 0.237 357.0)",
+          "oklch(58% 0.242 357.0)",
+          "oklch(70% 0.222 357.0)",
+          "oklch(82% 0.177 357.0)",
+          "oklch(95% 0.099 357.0)"
+        ]
+      },
+      "grape": {
+        "role": "primary",
+        "displayName": "Grape Purple",
+        "canonical": "oklch(57.9% 0.218 288.5)",
+        "tonalRamp": [
+          "oklch(15% 0.089 288.5)",
+          "oklch(25% 0.145 288.5)",
+          "oklch(36% 0.189 288.5)",
+          "oklch(47% 0.213 288.5)",
+          "oklch(58% 0.217 288.5)",
+          "oklch(70% 0.200 288.5)",
+          "oklch(82% 0.159 288.5)",
+          "oklch(95% 0.089 288.5)"
+        ]
+      },
+      "grass": {
+        "role": "primary",
+        "displayName": "Field Green",
+        "canonical": "oklch(64.8% 0.174 143.2)",
+        "tonalRamp": [
+          "oklch(15% 0.071 143.2)",
+          "oklch(25% 0.116 143.2)",
+          "oklch(36% 0.151 143.2)",
+          "oklch(47% 0.170 143.2)",
+          "oklch(58% 0.174 143.2)",
+          "oklch(70% 0.160 143.2)",
+          "oklch(82% 0.127 143.2)",
+          "oklch(95% 0.071 143.2)"
+        ]
+      },
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Poster Cobalt",
+        "canonical": "oklch(59.6% 0.173 253.4)",
+        "tonalRamp": [
+          "oklch(15% 0.071 253.4)",
+          "oklch(25% 0.115 253.4)",
+          "oklch(36% 0.150 253.4)",
+          "oklch(47% 0.169 253.4)",
+          "oklch(58% 0.172 253.4)",
+          "oklch(70% 0.159 253.4)",
+          "oklch(82% 0.126 253.4)",
+          "oklch(95% 0.071 253.4)"
+        ]
+      },
+      "flame": {
+        "role": "primary",
+        "displayName": "Flame Red-Orange",
+        "canonical": "oklch(64.3% 0.217 33.6)",
+        "tonalRamp": [
+          "oklch(15% 0.088 33.6)",
+          "oklch(25% 0.145 33.6)",
+          "oklch(36% 0.188 33.6)",
+          "oklch(47% 0.212 33.6)",
+          "oklch(58% 0.216 33.6)",
+          "oklch(70% 0.199 33.6)",
+          "oklch(82% 0.158 33.6)",
+          "oklch(95% 0.088 33.6)"
+        ]
+      },
+      "zest": {
+        "role": "secondary",
+        "displayName": "Zest Lime",
+        "canonical": "oklch(86.7% 0.170 118.4)",
+        "tonalRamp": [
+          "oklch(15% 0.069 118.4)",
+          "oklch(25% 0.113 118.4)",
+          "oklch(36% 0.147 118.4)",
+          "oklch(47% 0.166 118.4)",
+          "oklch(58% 0.169 118.4)",
+          "oklch(70% 0.156 118.4)",
+          "oklch(82% 0.124 118.4)",
+          "oklch(95% 0.069 118.4)"
+        ]
+      },
+      "grass-deep": {
+        "role": "neutral",
+        "displayName": "Grass Shade",
+        "canonical": "oklch(55.9% 0.155 143.1)",
+        "tonalRamp": [
+          "oklch(15% 0.063 143.1)",
+          "oklch(25% 0.103 143.1)",
+          "oklch(36% 0.134 143.1)",
+          "oklch(47% 0.152 143.1)",
+          "oklch(58% 0.155 143.1)",
+          "oklch(70% 0.142 143.1)",
+          "oklch(82% 0.113 143.1)",
+          "oklch(95% 0.063 143.1)"
+        ]
+      },
+      "error-ink": {
+        "role": "neutral",
+        "displayName": "Error Ink",
+        "canonical": "oklch(50.7% 0.174 34.1)",
+        "tonalRamp": [
+          "oklch(15% 0.071 34.1)",
+          "oklch(25% 0.116 34.1)",
+          "oklch(36% 0.151 34.1)",
+          "oklch(47% 0.170 34.1)",
+          "oklch(58% 0.174 34.1)",
+          "oklch(70% 0.160 34.1)",
+          "oklch(82% 0.127 34.1)",
+          "oklch(95% 0.071 34.1)"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Hoarding",
+        "canonical": "oklch(18.9% 0.009 75.1)",
+        "tonalRamp": [
+          "oklch(15% 0.004 75.1)",
+          "oklch(25% 0.006 75.1)",
+          "oklch(36% 0.008 75.1)",
+          "oklch(47% 0.009 75.1)",
+          "oklch(58% 0.009 75.1)",
+          "oklch(70% 0.008 75.1)",
+          "oklch(82% 0.007 75.1)",
+          "oklch(95% 0.004 75.1)"
+        ]
+      },
+      "night-paper-deep": {
+        "role": "neutral",
+        "displayName": "Night Older Poster",
+        "canonical": "oklch(23.4% 0.014 72.2)",
+        "tonalRamp": [
+          "oklch(15% 0.006 72.2)",
+          "oklch(25% 0.009 72.2)",
+          "oklch(36% 0.012 72.2)",
+          "oklch(47% 0.013 72.2)",
+          "oklch(58% 0.014 72.2)",
+          "oklch(70% 0.012 72.2)",
+          "oklch(82% 0.010 72.2)",
+          "oklch(95% 0.006 72.2)"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Ticket",
+        "canonical": "oklch(23.8% 0.011 73.4)",
+        "tonalRamp": [
+          "oklch(15% 0.005 73.4)",
+          "oklch(25% 0.007 73.4)",
+          "oklch(36% 0.010 73.4)",
+          "oklch(47% 0.011 73.4)",
+          "oklch(58% 0.011 73.4)",
+          "oklch(70% 0.010 73.4)",
+          "oklch(82% 0.008 73.4)",
+          "oklch(95% 0.005 73.4)"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Pencil",
+        "canonical": "oklch(77.4% 0.026 81.1)",
+        "tonalRamp": [
+          "oklch(15% 0.011 81.1)",
+          "oklch(25% 0.017 81.1)",
+          "oklch(36% 0.023 81.1)",
+          "oklch(47% 0.026 81.1)",
+          "oklch(58% 0.026 81.1)",
+          "oklch(70% 0.024 81.1)",
+          "oklch(82% 0.019 81.1)",
+          "oklch(95% 0.011 81.1)"
+        ]
+      },
+      "brush-accent-night": {
+        "role": "neutral",
+        "displayName": "Night Brush Accent",
+        "canonical": "oklch(52.6% 0.144 138.3)",
+        "tonalRamp": [
+          "oklch(15% 0.059 138.3)",
+          "oklch(25% 0.096 138.3)",
+          "oklch(36% 0.125 138.3)",
+          "oklch(47% 0.141 138.3)",
+          "oklch(58% 0.144 138.3)",
+          "oklch(70% 0.132 138.3)",
+          "oklch(82% 0.105 138.3)",
+          "oklch(95% 0.059 138.3)"
+        ]
+      },
+      "on-gouache-white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(25% 0.000 89.9)",
+          "oklch(36% 0.000 89.9)",
+          "oklch(47% 0.000 89.9)",
+          "oklch(58% 0.000 89.9)",
+          "oklch(70% 0.000 89.9)",
+          "oklch(82% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Wordmark",
+        "purpose": "YANGAI only, one gouache colour per letter, letters flip in on load."
+      },
+      "headline": {
+        "displayName": "Poster Caps",
+        "purpose": "Section titles; riso ink on paper fields."
+      },
+      "title": {
+        "displayName": "Flyer Title",
+        "purpose": "Project names, steps, form and sheet titles."
+      },
+      "sticker": {
+        "displayName": "Sticker Italic",
+        "purpose": "Die-cut stickers only."
+      },
+      "numeral": {
+        "displayName": "Step Numeral",
+        "purpose": "Headline of each Process flyer."
+      },
+      "note-year": {
+        "displayName": "Note Year",
+        "purpose": "Year heading each Story timeline note."
+      },
+      "poster-ghost": {
+        "displayName": "Poster Ghost",
+        "purpose": "Cropped 9rem word on old posters, ink at 20%, mark-free words only."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Alerts, email line, footer copyright, fact chips."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Tag stickers and the language switch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Section intros, max 60ch."
+      },
+      "body-card": {
+        "displayName": "Card Body",
+        "purpose": "Copy on cards and strips, max 52-62ch."
+      },
+      "label": {
+        "displayName": "Pill Label",
+        "purpose": "Pills and nav links."
+      },
+      "field-label": {
+        "displayName": "Field Label",
+        "purpose": "Ticket and form field labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tape",
+        "value": "0 1px 2px rgba(0,0,0,0.12)",
+        "purpose": "Masking tape strip; the one pure-black shadow."
+      },
+      {
+        "name": "pill",
+        "value": "0 3px 10px rgba(17,17,17,0.18)",
+        "purpose": "CTA pills at rest."
+      },
+      {
+        "name": "pill-hover",
+        "value": "0 8px 18px rgba(17,17,17,0.22)",
+        "purpose": "CTA pills on hover."
+      },
+      {
+        "name": "sticker",
+        "value": "0 4px 10px rgba(17,17,17,0.25)",
+        "purpose": "Die-cut stickers."
+      },
+      {
+        "name": "pasted-card",
+        "value": "0 8px 22px rgba(17,17,17,0.16)",
+        "purpose": "Project flyers at rest."
+      },
+      {
+        "name": "pasted-card-hover",
+        "value": "0 22px 40px rgba(17,17,17,0.24)",
+        "purpose": "Project flyer pulled off the wall on hover."
+      },
+      {
+        "name": "sheet",
+        "value": "0 10px 26px rgba(17,17,17,0.18)",
+        "purpose": "Tear-off sheet and photo mat."
+      },
+      {
+        "name": "ticket",
+        "value": "0 14px 34px rgba(17,17,17,0.22)",
+        "purpose": "Hero ticket panel; contact form at 0.18."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-paste",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Letter flip and paste-in entrances."
+      },
+      {
+        "name": "letter-flip",
+        "value": "0.9s ease-paste, rotateX(-95deg) to 0 from the baseline, 0.09s stagger from 0.1s",
+        "purpose": "YANGAI letters flip up off the sheet on load."
+      },
+      {
+        "name": "paste-in",
+        "value": "0.8-0.9s ease-paste, y 18-20px and 2-2.5x resting tilt to resting tilt, once at 20-40% in view",
+        "purpose": "Flyers and strips settle as they are pasted."
+      },
+      {
+        "name": "sticker-tilt",
+        "value": "rotate(rest + var(--mx) * 3deg), 0.25s ease-out; --mx is cursor x mapped -1..1, rAF-batched",
+        "purpose": "Stickers lean toward the cursor."
+      },
+      {
+        "name": "parallax",
+        "value": "translateY(var(--sy) * (1 - speed) * 0.6px) at speeds 0.85 / 1 / 1.15",
+        "purpose": "Three hero collage planes drift at different depths."
+      },
+      {
+        "name": "badge-spin",
+        "value": "12s linear infinite",
+        "purpose": "Grape badge text ring."
+      },
+      {
+        "name": "marquee",
+        "value": "60s linear infinite translateX(0 to -50%); screenshot strip 90s, paused on hover",
+        "purpose": "Offer band and client screenshot strip."
+      },
+      {
+        "name": "pill-lean",
+        "value": "200ms ease-out, translateY(-2px) rotate(-1.5deg)",
+        "purpose": "CTA hover."
+      },
+      {
+        "name": "card-lift",
+        "value": "300ms ease-out, translateY(-8px) rotate(0.6deg); image scale 1.04 over 700ms",
+        "purpose": "Flyer card hover."
+      },
+      {
+        "name": "spring-in",
+        "value": "spring stiffness 260, damping 18-20, from rotate -2 to -4deg",
+        "purpose": "Form sent state, Zalo QR dialog."
+      },
+      {
+        "name": "theme-wipe",
+        "value": "View Transition circular wipe from the toggle",
+        "purpose": "Theme switch; skipped under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 0.001ms, 1 iteration; --mx/--sy listeners not attached; paste-in initial=false",
+        "purpose": "All motion collapses to the resting state."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "shell",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pill CTA",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Lime action pill: nav brief button and every form submit. Leans when hovered.",
+      "html": "<button class=\"ds-pill\">Gửi brief <svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"40\" y1=\"128\" x2=\"216\" y2=\"128\"/><polyline points=\"144 56 216 128 144 200\"/></svg></button>",
+      "css": ".ds-pill{font-family: var(--font-sans, 'Be Vietnam Pro'), system-ui, sans-serif;display:inline-flex;align-items:center;gap:8px;background:#C9E250;color:#111;border:2px solid #111;border-radius:9999px;padding:14px 24px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.02em;box-shadow:0 3px 10px rgba(17,17,17,0.18);cursor:pointer;transition:transform .2s ease-out,box-shadow .2s ease-out}.ds-pill:hover{transform:translateY(-2px) rotate(-1.5deg);box-shadow:0 8px 18px rgba(17,17,17,0.22)}.ds-pill:active{transform:none}.ds-pill:focus-visible{outline:3px solid #7B57F0;outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "Ghost Pill",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ink-outlined pill that fills with ink on hover.",
+      "html": "<button class=\"ds-pill-ghost\">Xem dự án</button>",
+      "css": ".ds-pill-ghost{font-family: var(--font-sans, 'Be Vietnam Pro'), system-ui, sans-serif;display:inline-flex;align-items:center;gap:8px;background:transparent;color:rgb(var(--ink, 17 17 17));border:2px solid rgb(var(--ink, 17 17 17));border-radius:9999px;padding:14px 24px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.02em;cursor:pointer;transition:background-color .2s,color .2s}.ds-pill-ghost:hover{background:rgb(var(--ink, 17 17 17));color:rgb(var(--paper, 243 237 224))}.ds-pill-ghost:focus-visible{outline:3px solid #7B57F0;outline-offset:3px}"
+    },
+    {
+      "name": "Ticket Panel",
+      "kind": "input",
+      "refersTo": "ticket-panel",
+      "description": "The one calm white panel: one-row brief form with icon cells and the lime submit.",
+      "html": "<form class=\"ds-ticket\" onsubmit=\"return false\"><label class=\"ds-ticket-cell\"><span class=\"ds-ticket-dot\" style=\"background:#7B57F0\"></span><span class=\"ds-ticket-f\"><span class=\"ds-ticket-l\">Tên</span><input class=\"ds-ticket-in\" placeholder=\"Tên của bạn\"></span></label><label class=\"ds-ticket-cell\"><span class=\"ds-ticket-dot\" style=\"background:#EE1F8A\"></span><span class=\"ds-ticket-f\"><span class=\"ds-ticket-l\">Zalo / SĐT</span><input class=\"ds-ticket-in\" placeholder=\"0388 ...\"></span></label><button class=\"ds-ticket-btn\">Gửi brief <svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"40\" y1=\"128\" x2=\"216\" y2=\"128\"/><polyline points=\"144 56 216 128 144 200\"/></svg></button></form>",
+      "css": ".ds-ticket{font-family: var(--font-sans, 'Be Vietnam Pro'), system-ui, sans-serif;display:flex;align-items:center;gap:8px;background:rgb(var(--card, 255 253 248));border:2.5px solid #111;border-radius:20px;padding:14px;box-shadow:0 14px 34px rgba(17,17,17,0.22);color:rgb(var(--ink, 17 17 17))}.ds-ticket-cell{flex:1;display:flex;align-items:center;gap:12px;padding:12px;border-right:2px solid rgba(17,17,17,0.1)}.ds-ticket-dot{width:14px;height:14px;border-radius:50%;border:2px solid #111;flex-shrink:0}.ds-ticket-f{display:flex;flex-direction:column;width:100%}.ds-ticket-l{font-size:13px;font-weight:700}.ds-ticket-in{background:transparent;border:0;outline:none;font:inherit;font-size:16px;color:rgb(var(--ink, 17 17 17))}.ds-ticket-in::placeholder{color:rgb(var(--muted, 74 68 60))}.ds-ticket-in:focus-visible{outline:3px solid #7B57F0;outline-offset:3px;border-radius:6px}.ds-ticket-btn{display:inline-flex;align-items:center;gap:8px;background:#C9E250;color:#111;border:2px solid #111;border-radius:9999px;padding:14px 24px;font:inherit;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 3px 10px rgba(17,17,17,.18);cursor:pointer;transition:transform .2s ease-out}.ds-ticket-btn:hover{transform:translateY(-2px) rotate(-1.5deg)}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Fixed 72px bar: 15px 800 caps links that turn flame with a thick underline, ink icon circle, lime pill.",
+      "html": "<nav class=\"ds-nav\"><strong class=\"ds-nav-logo\">YANGAI</strong><a class=\"ds-nav-a\" href=\"#\">Dịch vụ</a><a class=\"ds-nav-a\" href=\"#\">Dự án</a><a class=\"ds-nav-a\" href=\"#\">Câu chuyện</a><button class=\"ds-nav-ic\" aria-label=\"Theme\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 1 0 16z\" fill=\"currentColor\"/></svg></button><button class=\"ds-nav-pill\">Gửi brief</button></nav>",
+      "css": ".ds-nav{font-family: var(--font-sans, 'Be Vietnam Pro'), system-ui, sans-serif;display:flex;align-items:center;gap:24px;height:72px;padding:0 20px;background:rgb(var(--paper, 243 237 224));color:rgb(var(--ink, 17 17 17))}.ds-nav-logo{font-weight:900;font-size:22px;margin-right:auto;letter-spacing:-0.02em}.ds-nav-a{color:rgb(var(--ink, 17 17 17));text-decoration:none;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;text-underline-offset:6px;transition:color .2s}.ds-nav-a:hover{color:#F4451E;text-decoration:underline;text-decoration-thickness:3px}.ds-nav-ic{width:40px;height:40px;border-radius:50%;border:2px solid rgb(var(--ink, 17 17 17));background:transparent;color:rgb(var(--ink, 17 17 17));cursor:pointer;transition:background-color .2s,color .2s}.ds-nav-ic:hover{background:rgb(var(--ink, 17 17 17));color:rgb(var(--paper, 243 237 224))}.ds-nav-pill{background:#C9E250;color:#111;border:2px solid #111;border-radius:9999px;padding:10px 24px;font:inherit;font-size:15px;font-weight:800;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 10px rgba(17,17,17,.18);transition:transform .2s ease-out}.ds-nav-pill:hover{transform:translateY(-2px) rotate(-1.5deg)}"
+    },
+    {
+      "name": "Tag Stickers",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Full-round gouache tags on flyer cards; ink text on warm flats, white on grape and cobalt.",
+      "html": "<div class=\"ds-tags\"><span class=\"ds-tag\" style=\"background:#EE1F8A;color:#fff\">Web</span><span class=\"ds-tag\" style=\"background:#F3EDE0;color:#111\">Branding</span><span class=\"ds-tag\" style=\"background:#1C7FE2;color:#fff\">AI</span><span class=\"ds-tag\" style=\"background:#FF6A00;color:#111\">App</span></div>",
+      "css": ".ds-tags{font-family: var(--font-sans, 'Be Vietnam Pro'), system-ui, sans-serif;display:flex;flex-wrap:wrap;gap:8px}.ds-tag{border:2px solid #111;border-radius:9999px;padding:4px 12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}"
+    },
+    {
+      "name": "Flyer Card",
+      "kind": "card",
+      "refersTo": "flyer-card",
+      "description": "A project pasted on the hoarding: white card, ink border, tape, resting tilt, lifts on hover.",
+      "html": "<a class=\"ds-flyer\" href=\"#\"><span class=\"ds-flyer-tape\"></span><span class=\"ds-flyer-img\"></span><span class=\"ds-flyer-t\">Piece of Art</span><span class=\"ds-flyer-d\">Website thương hiệu nghệ thuật, song ngữ.</span></a>",
+      "css": ".ds-flyer{font-family: var(--font-sans, 'Be Vietnam Pro'), system-ui, sans-serif;position:relative;display:block;width:300px;background:rgb(var(--card, 255 253 248));color:rgb(var(--ink, 17 17 17));text-decoration:none;border:2.5px solid #111;border-radius:4px;padding:16px;transform:rotate(-1.6deg);box-shadow:0 8px 22px rgba(17,17,17,.16);transition:transform .3s ease-out,box-shadow .3s ease-out}.ds-flyer:hover{transform:translateY(-8px) rotate(0.6deg);box-shadow:0 22px 40px rgba(17,17,17,.24)}.ds-flyer:focus-visible{outline:3px solid #7B57F0;outline-offset:3px}.ds-flyer-tape{position:absolute;top:-14px;left:50%;width:96px;height:28px;transform:translateX(-50%) rotate(-3deg);background:rgba(243,237,224,.72);box-shadow:0 1px 2px rgba(0,0,0,.12)}.ds-flyer-img{display:block;aspect-ratio:16/10;border:2px solid #111;border-radius:2px;background:#E7DDC8}.ds-flyer-t{display:block;margin-top:12px;font-size:28px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.34}.ds-flyer-d{display:block;margin-top:8px;font-size:15px;line-height:28px;color:rgb(var(--muted, 74 68 60))}"
+    },
+    {
+      "name": "Sticker",
+      "kind": "custom",
+      "refersTo": "sticker",
+      "description": "Die-cut ink sticker with cream italic caps and a speech tail; leans toward the cursor in the build.",
+      "html": "<span class=\"ds-sticker\">Web đẹp!<svg class=\"ds-sticker-tail\" viewBox=\"0 0 20 16\"><path d=\"M0 0 L20 0 L4 16 Z\" fill=\"#111\"/></svg></span>",
+      "css": ".ds-sticker{font-family: var(--font-sans, 'Be Vietnam Pro'), system-ui, sans-serif;position:relative;display:inline-block;background:#111;color:#F3EDE0;border:2.5px solid #111;border-radius:14px;padding:8px 16px;font-size:24px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;line-height:1;transform:rotate(-8deg);box-shadow:0 4px 10px rgba(17,17,17,.25);transition:transform .25s ease-out}.ds-sticker:hover{transform:rotate(-5deg)}.ds-sticker-tail{position:absolute;bottom:-13px;left:16px;width:20px;height:16px}"
+    },
+    {
+      "name": "Paper Strip",
+      "kind": "custom",
+      "description": "A torn gouache strip pasted behind a list item, speckled, at a resting tilt.",
+      "html": "<div class=\"ds-strip\"><svg class=\"ds-strip-bg\" viewBox=\"0 0 1000 100\" preserveAspectRatio=\"none\"><path fill=\"#FF6A00\" d=\"M6 0 L120 2 L260 1 L420 3 L600 0 L780 2 L992 0 L996 14 L986 30 L998 48 L988 66 L996 84 L990 100 L800 98 L620 100 L440 97 L260 99 L90 98 L8 100 L14 80 L2 62 L12 44 L0 26 L10 10 Z\"/></svg><span class=\"ds-strip-t\">Website</span></div>",
+      "css": ".ds-strip{font-family: var(--font-sans, 'Be Vietnam Pro'), system-ui, sans-serif;position:relative;padding:32px 48px;transform:rotate(-1.4deg)}.ds-strip-bg{position:absolute;inset:0;width:100%;height:100%}.ds-strip-t{position:relative;font-size:48px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.34;color:#111}"
+    },
+    {
+      "name": "Tear-off Tabs",
+      "kind": "custom",
+      "refersTo": "tear-off-sheet",
+      "description": "Taped white sheet with a dashed fringe of vertical contact tabs that lift and tilt on hover.",
+      "html": "<div class=\"ds-tear\"><p class=\"ds-tear-t\">Xé một tab</p><div class=\"ds-tear-row\"><a class=\"ds-tear-tab\" href=\"#\" style=\"--w:rgba(28,127,226,.15)\">Zalo</a><a class=\"ds-tear-tab\" href=\"#\" style=\"--w:rgba(62,168,62,.15)\">Gọi</a><a class=\"ds-tear-tab\" href=\"#\" style=\"--w:rgba(238,31,138,.15)\">Email</a></div></div>",
+      "css": ".ds-tear{font-family: var(--font-sans, 'Be Vietnam Pro'), system-ui, sans-serif;width:320px;background:#FFFDF8;color:#111;border:2.5px solid #111;border-radius:12px;transform:rotate(-1.2deg);box-shadow:0 10px 26px rgba(17,17,17,.18)}.ds-tear-t{margin:0;padding:24px 20px 20px;font-size:32px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.34}.ds-tear-row{display:flex;border-top:2px dashed rgba(17,17,17,.5)}.ds-tear-tab{flex:1;min-height:150px;padding:12px 4px;display:flex;justify-content:center;color:#111;text-decoration:none;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;writing-mode:vertical-rl;border-left:2px dashed rgba(17,17,17,.4);transition:transform .2s ease-out,background-color .2s}.ds-tear-tab:first-child{border-left:0}.ds-tear-tab:hover{transform:translateY(-4px) rotate(-2deg);background:var(--w)}.ds-tear-tab:focus-visible{outline:3px solid #7B57F0;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Fly-Posted Festival Hoarding",
+    "overview": "The whole page is one wall of screenprinted street-fair flyers, each pasted over the one before. Cream riso paper, black ink and six flat gouache colours cover every field; nothing is a gradient, nothing is glass. Sections do not end at a rule, they end at a torn deckle edge where the next sheet of paper starts. Older posters show through at the margins: opaque torn strips of gouache, taped up and half buried, their giant words cut off by the frame. The density is deliberate: every inch is occupied, colour is spent letter by letter, and the only calm surface on the page is the white ticket panel that holds the brief form.\n\nEverything is drawn in code as flat SVG and CSS: the cut-paper tube-house city, splashes, stars, hearts, scribbles, confetti, torn strips. Paper specks break through every ink fill (the riso speckle), so flats read as print rather than vector. Photography appears only as pasted content (project screenshots, the founder photo, client chat screenshots), each taped to the wall inside a white card. The art layer itself carries no photographs.\n\nMotion is the motion of paper: letters flip up off the sheet, flyers settle into their resting tilt as they are pasted, stickers lean toward the cursor, the collage layers drift at different depths. A dark \"night hoarding\" theme swaps paper and ink while the gouache stays put; it is provisional and still awaiting the user's confirmation.",
+    "keyCharacteristics": [
+      "Cream riso paper and ink #111, six flat gouache fields, lime spent only on CTAs.",
+      "One family, Be Vietnam Pro, at 900 in caps for every headline; diacritics always get room.",
+      "Torn deckle edges between sections; torn paper strips behind list items.",
+      "Every pasted thing sits at a small resting tilt (roughly -2.5deg to +1.8deg; old posters up to 6deg) and is held by tape.",
+      "Soft ambient shadows only, as if paper lifts slightly off the wall.",
+      "Speckled ink on large type on paper, and paper speckle over every gouache field."
+    ],
+    "rules": [
+      {
+        "name": "The Gouache Never Changes Rule",
+        "body": "The six flats and zest are hard values, identical day and night. Only paper, paper-deep, card, ink, muted and line are theme tokens (stored as \"R G B\" triplets so alpha utilities work).",
+        "section": "colors"
+      },
+      {
+        "name": "The Lime Is Action Rule",
+        "body": "Zest appears only on action: pill CTAs, the brush-bar accent words, and the hover fill of a flyer card's visit link. It is never a field, a strip, a letter colour or a decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Warm Flats Rule",
+        "body": "On gouache fields, strips and bubbles, text is ink #111; only grape carries cream or white. Small tag stickers may run white on magenta, cobalt and grape.",
+        "section": "colors"
+      },
+      {
+        "name": "The Diacritic Headroom Rule",
+        "body": "Caps that may carry Vietnamese marks run at line-height 1.34, never tighter; at 1.2, Be Vietnam Pro 900's stacked marks still touch the line above. Tighter lines (the 0.82 wordmark, 0.8 footer wordmark, 0.9 step numerals, 1.0 note years and poster-ghost words) are allowed only on words and numerals with no stacked marks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Riso Ink Rule",
+        "body": "Large ink type on paper fields uses the speckled riso fill: a flat colour (--c, default ink) with paper specks showing through, clipped to the text. The fill box is padded 0.42em above and 0.08em below, with equal negative margins, so stacked diacritics are painted without moving the layout.",
+        "section": "typography"
+      },
+      {
+        "name": "The Colour Per Letter Rule",
+        "body": "Gouache is spent letter by letter only on the YANGAI wordmark. Other headlines stay one colour.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Lift Rule",
+        "body": "Shadows are soft and blurred (ink #111 at 0.16-0.25; tape alone at black 0.12), never hard offsets. They belong to pasted paper, not to fields.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do end a section at a torn edge in the next field's colour, not at a rule or a straight colour change.",
+      "Do paste content: white card, ink outline, tape, a resting tilt between about -2.5deg and +1.8deg.",
+      "Do lay the speckle over every gouache field and strip, and use the riso fill on large ink type on paper.",
+      "Do set every headline in Be Vietnam Pro 900 caps at line-height 1.34 so stacked diacritics clear the line above.",
+      "Do keep text ink on gouache fields and strips, and cream or white on grape.",
+      "Do collapse all motion under prefers-reduced-motion: CSS animation and transition go to near zero, the cursor and scroll listeners are not attached, and paste-in entrances start at rest."
+    ],
+    "donts": [
+      "Don't use zest lime as a field, strip, letter or decoration; it is for action.",
+      "Don't introduce a second type family; one family carries display, sticker and body.",
+      "Don't use gradients, glass or blur; colour is flat gouache with paper speckle.",
+      "Don't use hard offset shadows; paper lifts with soft ambient shadow.",
+      "Don't put photography in the art layer; photos are only pasted content inside cards.",
+      "Don't set Vietnamese caps below line-height 1.34."
+    ]
+  }
+}

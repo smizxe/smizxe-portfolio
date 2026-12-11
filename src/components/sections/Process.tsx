@@ -1,62 +1,58 @@
 'use client';
 
 import type { Dict } from '../../data/i18n';
-import { Reveal } from '../motion/Reveal';
-import { MaskText } from '../motion/MaskText';
-import { StickyStack } from '../motion/StickyStack';
+import { TornEdge, PaperStrip } from '../flyer/TornEdge';
+import { OldPoster } from '../flyer/Collage';
 
 interface ProcessProps {
   t: Dict;
 }
 
+/* Three flyers pasted on the night hoarding, in order. The step number is the
+   flyer's headline, set in its own riso colour. */
+const FLYERS = [
+  { paper: 'text-tangerine', num: '#111', rot: -2.2, shift: 'md:mt-0' },
+  { paper: 'text-[#F3EDE0]', num: '#7B57F0', rot: 1.6, shift: 'md:mt-20' },
+  { paper: 'text-cobalt', num: '#111', rot: -1.2, shift: 'md:mt-8' },
+];
+
 export function Process({ t }: ProcessProps) {
-  // Poster-style flat color blocks, one per step, locked palette.
-  const blocks = [
-    { bg: 'bg-accent', heading: 'text-accent-fg', body: 'text-accent-fg/85', num: 'text-accent-fg/35' },
-    { bg: 'bg-cobalt', heading: 'text-white', body: 'text-white/85', num: 'text-white/30' },
-    { bg: 'bg-ink', heading: 'text-paper', body: 'text-paper/80', num: 'text-paper/25' },
-  ];
-
-  const cards = t.process.steps.map((step, i) => {
-    const c = blocks[i % blocks.length];
-    return (
-      <div key={step.title} className="shell w-full">
-        <div className={`${c.bg} p-8 md:p-14 lg:p-20`}>
-          <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-12">
-            <span
-              className={`col-span-12 font-display text-[clamp(4.5rem,13vw,12rem)] font-extrabold leading-[0.78] tracking-[-0.05em] ${c.num} lg:col-span-4`}
-            >
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <div className="col-span-12 lg:col-span-8">
-              <h3
-                className={`max-w-[20ch] font-display text-[clamp(1.7rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.03em] ${c.heading}`}
-              >
-                {step.title}
-              </h3>
-              <p className={`mt-6 max-w-[54ch] text-[16px] leading-7 ${c.body} md:text-[17px]`}>
-                {step.description}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  });
-
   return (
-    <section id="process" className="py-24 md:py-32">
-      <div className="shell">
-        <Reveal>
-          <MaskText
-            text={t.process.title}
-            className="max-w-[20ch] font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-[1] tracking-[-0.035em] text-ink"
-          />
-          <p className="mt-6 max-w-[58ch] text-[16px] leading-7 text-muted">{t.process.description}</p>
-        </Reveal>
-      </div>
+    <section className="relative overflow-hidden bg-[#111] text-[#F3EDE0]">
+      <TornEdge seed={52} flip className="relative z-10 text-paper" />
+      <OldPoster word="LINEUP" color="#EE1F8A" seed={204} rotate={-4} className="bottom-[8%] right-[-16%] hidden h-[240px] w-[42%] md:block" />
+      <OldPoster word="SHOW" color="#3EA83E" seed={205} rotate={4} className="bottom-[14%] left-[-14%] hidden h-[200px] w-[30%] md:block" />
+      <div className="shell relative py-20 md:py-28">
+        <div className="grid gap-6 md:grid-cols-12 md:items-end">
+          <h2 className="caps text-[clamp(2.6rem,6.2vw,5.6rem)] md:col-span-8">{t.process.title}</h2>
+          <p className="text-[16px] leading-7 text-[#F3EDE0]/80 md:col-span-4">{t.process.description}</p>
+        </div>
 
-      <StickyStack cards={cards} className="mt-10" />
+        <ol className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3 md:gap-8">
+          {t.process.steps.map((step, i) => {
+            const f = FLYERS[i % FLYERS.length];
+            return (
+              <li key={step.title} className={`relative ${f.shift}`} style={{ transform: `rotate(${f.rot}deg)` }}>
+                <div className="tape relative px-6 pb-8 pt-9 text-[#111] md:px-7">
+                  <PaperStrip seed={90 + i * 5} className={f.paper} />
+                  <span className="speckle" />
+                  <div className="relative">
+                    <span className="caps block text-[clamp(4.2rem,8vw,6.5rem)] leading-[0.9]" style={{ color: f.num }}>
+                      {i + 1}
+                    </span>
+                    <span className="mt-1 block text-[13px] font-extrabold uppercase tracking-[0.06em]">
+                      {t.process.stepPrefix} {i + 1}
+                    </span>
+                    <h3 className="caps mt-4 text-[clamp(1.6rem,2.4vw,2.1rem)]">{step.title}</h3>
+                    <p className="mt-3 text-[15.5px] font-medium leading-7 text-[#111]/85">{step.description}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <TornEdge seed={61} className="relative z-10 text-paper" />
     </section>
   );
 }

@@ -2,7 +2,8 @@
 
 import type { Dict } from '../../data/i18n';
 import { scrollToId } from '../../lib/scroll';
-import { MaskText } from '../motion/MaskText';
+import { TornEdge } from '../flyer/TornEdge';
+import { GOUACHE } from '../flyer/paper';
 
 interface FooterProps {
   t: Dict;
@@ -10,28 +11,27 @@ interface FooterProps {
 
 export function Footer({ t }: FooterProps) {
   return (
-    <footer className="overflow-hidden border-t border-ink/12">
-      {/* Statement wordmark — the page signs off like a poster */}
-      <div className="shell pb-8 pt-14 md:pb-0 md:pt-20">
-        <button
-          onClick={() => scrollToId('top')}
-          aria-label="Yangai, back to top"
-          className="group block w-full text-left"
-        >
-          <MaskText
-            as="span"
-            text="YANGAI"
-            className="block select-none font-display text-[clamp(4.5rem,17vw,15rem)] font-extrabold leading-[0.82] tracking-[-0.04em] text-ink transition-colors duration-500 group-hover:text-accent"
-          />
+    <footer className="relative overflow-hidden bg-[#111] text-[#F3EDE0]" style={{ ['--speck' as string]: '17 17 17' }}>
+      <TornEdge seed={88} flip className="text-magenta" />
+      <div className="shell pb-6 pt-12 md:pt-16">
+        <button onClick={() => scrollToId('top')} aria-label="Yangai, back to top" className="group block w-full">
+          <span aria-hidden="true" className="caps flex justify-between text-[clamp(4.6rem,21vw,19rem)] leading-[0.8] tracking-[-0.03em]">
+            {Array.from('YANGAI').map((ch, i) => (
+              <span
+                key={i}
+                className="inline-block transition-transform duration-300 ease-out group-hover:-translate-y-2"
+                style={{ color: GOUACHE[i % GOUACHE.length], transitionDelay: `${i * 30}ms` }}
+              >
+                {ch}
+              </span>
+            ))}
+          </span>
         </button>
       </div>
-
-      <div className="shell flex flex-col gap-4 border-t border-ink/12 py-8 md:mt-14 md:flex-row md:items-center md:justify-between">
-        <p className="text-[13px] text-muted">{t.footer.copyright}</p>
-        <span>
-          <img src="/logo-black.png" alt="Yangai" className="h-7 w-auto dark:hidden" />
-          <img src="/logo.png" alt="Yangai" className="hidden h-7 w-auto dark:block" />
-        </span>
+      <div className="shell flex flex-col gap-4 border-t-2 border-dashed border-[#F3EDE0]/25 py-8 md:flex-row md:items-start md:justify-between md:gap-10">
+        <p className="text-[14px] font-semibold">{t.footer.copyright}</p>
+        <p className="max-w-[70ch] text-[13px] leading-6 text-[#F3EDE0]/65">{t.footer.disclaimer}</p>
+        <img src="/logo.png" alt="Yangai" className="h-8 w-auto self-start" />
       </div>
     </footer>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { List, X, Sun, Moon } from '@phosphor-icons/react';
+import { List, X, Sun, Moon, ArrowRight } from '@phosphor-icons/react';
 
 import type { Dict, Lang } from '../../data/i18n';
 import { scrollToId } from '../../lib/scroll';
@@ -20,6 +20,14 @@ const SECTIONS = ['services', 'work', 'story', 'testimonials', 'contact'] as con
 
 export function Nav({ t, lang, setLang, theme, toggleTheme }: NavProps) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -33,28 +41,41 @@ export function Nav({ t, lang, setLang, theme, toggleTheme }: NavProps) {
     scrollToId(id);
   };
 
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-sm">
-      <div className="shell flex h-[68px] items-center justify-between">
+  const langSwitch = (
+    <div className="flex items-center rounded-full border-2 border-ink p-0.5 text-[12px] font-extrabold">
+      {(['vi', 'en'] as const).map((l) => (
         <button
-          onClick={() => go('top')}
-          className="flex items-center gap-2.5 text-left"
-          aria-label="Agency Yangai, back to top"
+          key={l}
+          onClick={() => setLang(l)}
+          aria-pressed={lang === l}
+          className={`rounded-full px-2.5 py-1 uppercase transition-colors ${
+            lang === l ? 'bg-ink text-paper' : 'text-ink hover:bg-ink/10'
+          }`}
         >
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
+        scrolled || open ? 'border-b-2 border-ink bg-paper' : 'border-b-2 border-transparent'
+      }`}
+    >
+      <div className="shell flex h-[72px] items-center justify-between gap-4 lg:gap-8">
+        <button onClick={() => go('top')} className="flex items-center" aria-label="Agency Yangai, back to top">
           <img src="/logo-black.png" alt="Yangai" className="h-9 w-auto dark:hidden" />
           <img src="/logo.png" alt="Yangai" className="hidden h-9 w-auto dark:block" />
-          <span className="hidden h-3.5 w-px bg-ink/25 sm:block" />
-          <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted sm:block">
-            AI Agency
-          </span>
         </button>
 
-        <nav className="hidden items-center gap-9 lg:flex">
+        <nav className="ml-auto hidden items-center gap-6 lg:flex xl:gap-7" aria-label="Primary">
           {SECTIONS.map((id) => (
             <button
               key={id}
               onClick={() => go(id)}
-              className="text-[14px] text-muted transition-colors hover:text-ink"
+              className="text-[15px] font-extrabold uppercase tracking-[0.02em] text-ink underline-offset-[6px] transition-colors hover:text-flame hover:underline hover:decoration-[3px]"
             >
               {t.nav[id]}
             </button>
@@ -62,43 +83,22 @@ export function Nav({ t, lang, setLang, theme, toggleTheme }: NavProps) {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <div className="hidden items-center font-mono text-[12px] tracking-wide sm:flex">
-            <button
-              onClick={() => setLang('en')}
-              className={lang === 'en' ? 'text-ink' : 'text-muted hover:text-ink'}
-              aria-pressed={lang === 'en'}
-            >
-              EN
-            </button>
-            <span className="mx-1.5 text-ink/30">/</span>
-            <button
-              onClick={() => setLang('vi')}
-              className={lang === 'vi' ? 'text-ink' : 'text-muted hover:text-ink'}
-              aria-pressed={lang === 'vi'}
-            >
-              VI
-            </button>
-          </div>
-
+          <div className="hidden sm:block">{langSwitch}</div>
           <button
             onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
-            className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink transition-colors hover:border-ink/40"
+            className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink text-ink transition-colors hover:bg-ink hover:text-paper"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {theme === 'dark' ? <Sun size={16} weight="bold" /> : <Moon size={16} weight="bold" />}
+            {theme === 'dark' ? <Sun size={17} weight="bold" /> : <Moon size={17} weight="bold" />}
           </button>
-
-          <button
-            onClick={() => go('contact')}
-            className="hidden bg-ink px-5 py-2.5 text-[13px] font-semibold text-paper transition-colors hover:bg-accent hover:text-accent-fg md:inline-flex"
-          >
+          <button onClick={() => go('contact')} className="pill hidden !py-2.5 md:inline-flex">
             {t.hero.secondaryCta}
+            <ArrowRight size={16} weight="bold" />
           </button>
-
           <button
             onClick={() => setOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink lg:hidden"
-            aria-label="Toggle menu"
+            className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink text-ink lg:hidden"
+            aria-label={lang === 'vi' ? 'Mở menu' : 'Toggle menu'}
             aria-expanded={open}
           >
             {open ? <X size={18} weight="bold" /> : <List size={18} weight="bold" />}
@@ -107,31 +107,24 @@ export function Nav({ t, lang, setLang, theme, toggleTheme }: NavProps) {
       </div>
 
       {open ? (
-        <div className="border-t border-ink/10 bg-paper lg:hidden">
-          <nav className="shell flex flex-col py-4">
-            {SECTIONS.map((id) => (
+        <div className="h-[calc(100svh-72px)] overflow-y-auto bg-paper lg:hidden">
+          <nav className="shell flex flex-col py-6" aria-label="Mobile">
+            {SECTIONS.map((id, i) => (
               <button
                 key={id}
                 onClick={() => go(id)}
-                className="border-b border-ink/10 py-3.5 text-left font-display text-xl font-semibold text-ink"
+                className="caps border-b-2 border-ink py-4 text-left text-[2.4rem]"
+                style={{ color: ['#F4451E', '#7B57F0', '#2E8A2E', '#1C7FE2', '#D0157A'][i] }}
               >
                 {t.nav[id]}
               </button>
             ))}
-            <div className="mt-4 flex items-center gap-4 font-mono text-sm">
-              <button onClick={() => setLang('en')} className={lang === 'en' ? 'text-ink' : 'text-muted'}>
-                EN
-              </button>
-              <button onClick={() => setLang('vi')} className={lang === 'vi' ? 'text-ink' : 'text-muted'}>
-                VI
+            <div className="mt-6 flex items-center justify-between">
+              {langSwitch}
+              <button onClick={() => go('contact')} className="pill">
+                {t.hero.secondaryCta}
               </button>
             </div>
-            <button
-              onClick={() => go('contact')}
-              className="mt-4 bg-ink px-5 py-3 text-center text-sm font-semibold text-paper"
-            >
-              {t.hero.secondaryCta}
-            </button>
           </nav>
         </div>
       ) : null}

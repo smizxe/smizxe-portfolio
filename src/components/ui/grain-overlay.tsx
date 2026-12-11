@@ -12,7 +12,7 @@ export function GrainOverlay() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[80] opacity-[0.05] mix-blend-multiply dark:opacity-[0.07] dark:mix-blend-screen"
+      className="pointer-events-none fixed inset-0 z-[80] opacity-[0.07] mix-blend-multiply dark:opacity-[0.08] dark:mix-blend-screen"
       style={{ backgroundImage: NOISE_SVG, backgroundSize: '180px 180px' }}
     />
   );
