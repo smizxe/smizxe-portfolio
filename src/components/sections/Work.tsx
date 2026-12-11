@@ -1,77 +1,93 @@
 'use client';
 
-import { ArrowUpRight, ArrowRight } from '@phosphor-icons/react';
+import { ArrowUpRight } from '@phosphor-icons/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 import type { Dict } from '../../data/i18n';
 import { projects } from '../../data/site';
-import { HorizontalPan } from '../motion/HorizontalPan';
+import { TornEdge } from '../flyer/TornEdge';
 
 interface WorkProps {
   t: Dict;
 }
 
-export function Work({ t }: WorkProps) {
-  return (
-    <HorizontalPan id="work" className="border-y border-ink/12 bg-paper-raised">
-      {/* Intro panel */}
-      <div className="flex h-[70vh] w-[78vw] shrink-0 snap-center flex-col justify-center sm:w-[52vw] md:w-[38vw] lg:w-[26vw] lg:max-w-[460px]">
-        <p className="eyebrow">{t.projects.label}</p>
-        <h2 className="mt-5 font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-[1] tracking-[-0.035em] text-ink">
-          {t.projects.title}
-        </h2>
-        <p className="mt-5 max-w-[40ch] text-[15px] leading-7 text-muted">{t.projects.description}</p>
-        <ArrowRight size={28} weight="bold" className="mt-8 text-accent" aria-hidden="true" />
-      </div>
+/* Layout of the hoarding: span on a 12-col grid, resting angle, tag sticker colours. */
+const PASTE: { span: string; rot: number; tag: string[]; pos?: string }[] = [
+  { span: 'md:col-span-7', rot: -1.6, tag: ['bg-magenta text-white', 'bg-[#F3EDE0] text-[#111]', 'bg-cobalt text-white'] },
+  { span: 'md:col-span-5 md:mt-16', rot: 1.4, tag: ['bg-grape text-white', 'bg-tangerine text-[#111]'] },
+  { span: 'md:col-span-5', rot: 1.1, tag: ['bg-[#111] text-[#F3EDE0]', 'bg-flame text-[#111]'] },
+  { span: 'md:col-span-7 md:mt-10', rot: -1.2, tag: ['bg-grass text-[#111]', 'bg-[#F3EDE0] text-[#111]'], pos: 'left top' },
+  { span: 'md:col-span-6', rot: -0.9, tag: ['bg-cobalt text-white', 'bg-tangerine text-[#111]', 'bg-magenta text-white', 'bg-grape text-white'] },
+  { span: 'md:col-span-6 md:mt-14', rot: 1.5, tag: ['bg-grass text-[#111]', 'bg-cobalt text-white', 'bg-[#F3EDE0] text-[#111]'] },
+];
 
-      {/* Project panels */}
-      {projects.map((project, i) => {
-        const meta = t.projects.list[i];
-        const external = project.href.startsWith('http');
-        return (
-          <a
-            key={project.href}
-            href={project.href}
-            target={external ? '_blank' : undefined}
-            rel={external ? 'noopener noreferrer' : undefined}
-            className="group flex h-[70vh] w-[86vw] shrink-0 snap-center flex-col bg-paper p-2 shadow-[0_40px_70px_-40px_rgba(0,0,0,0.45)] ring-1 ring-ink/10 transition-shadow duration-500 hover:shadow-[0_50px_90px_-40px_rgba(0,0,0,0.55)] sm:w-[64vw] md:w-[56vw] lg:w-[48vw] lg:max-w-[860px]"
-          >
-            <div className="relative flex-1 overflow-hidden bg-ink/5">
-              <img
-                src={project.image}
-                alt={project.alt}
-                loading="lazy"
-                className="h-full w-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
-              />
-            </div>
-            <div className="flex items-end justify-between gap-5 px-3 pb-1.5 pt-4 md:px-4">
-              <div className="min-w-0">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center bg-accent font-mono text-[11px] font-bold text-accent-fg">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {meta.tags.slice(0, 3).map((tag) => (
+export function Work({ t }: WorkProps) {
+  const reduce = useReducedMotion();
+  return (
+    <section id="work" className="relative bg-paper-deep">
+      <TornEdge seed={21} flip className="text-paper" />
+      <div className="shell relative py-20 md:py-28">
+        <div className="relative grid gap-6 md:grid-cols-12 md:items-end">
+          <h2 className="caps text-[clamp(2.6rem,6.4vw,5.8rem)] md:col-span-8">
+            <span className="riso">{t.projects.title}</span>
+          </h2>
+          <p className="text-[16px] leading-7 text-muted md:col-span-4">{t.projects.description}</p>
+        </div>
+
+        <ul className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:gap-x-10 md:gap-y-16">
+          {t.projects.list.map((project, i) => {
+            const meta = projects[i];
+            const p = PASTE[i % PASTE.length];
+            if (!meta) return null;
+            return (
+              <motion.li
+                key={project.title}
+                className={p.span}
+                initial={reduce ? false : { y: 20, rotate: p.rot * 2 }}
+                whileInView={{ y: 0, rotate: p.rot }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                style={{ rotate: p.rot }}
+              >
+                <a
+                  href={meta.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="tape group relative block rounded-sm border-[2.5px] border-[#111] bg-card p-3 shadow-[0_8px_22px_rgba(17,17,17,0.16)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:rotate-[0.6deg] hover:shadow-[0_22px_40px_rgba(17,17,17,0.24)] md:p-4"
+                >
+                  <div className="overflow-hidden rounded-[2px] border-2 border-[#111] bg-paper-deep">
+                    <img
+                      src={meta.image}
+                      alt={meta.alt}
+                      loading="lazy"
+                      style={{ objectPosition: p.pos ?? 'center top' }}
+                      className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.tags.map((tag, ti) => (
                       <span
                         key={tag}
-                        className="border border-ink/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted"
+                        className={`rounded-full border-2 border-[#111] px-3 py-1 text-[12px] font-extrabold uppercase tracking-[0.03em] ${p.tag[ti % p.tag.length]}`}
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                </div>
-                <h3 className="mt-3 font-display text-[clamp(1.5rem,2.6vw,2.2rem)] font-semibold tracking-[-0.03em] text-ink transition-colors group-hover:text-accent">
-                  {meta.title}
-                </h3>
-                <p className="mt-2 line-clamp-2 max-w-[52ch] text-[14px] leading-6 text-muted">{meta.desc}</p>
-              </div>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-ink/20 text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-fg">
-                <ArrowUpRight size={20} weight="bold" />
-              </span>
-            </div>
-          </a>
-        );
-      })}
-    </HorizontalPan>
+                  <div className="mt-3 flex items-end justify-between gap-4">
+                    <h3 className="caps text-[clamp(1.8rem,3.2vw,2.8rem)]">{project.title}</h3>
+                    <span className="mb-1 inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-ink px-3 py-1.5 text-[13px] font-extrabold uppercase transition-colors group-hover:bg-zest group-hover:text-[#111]">
+                      {t.flyer.visit}
+                      <ArrowUpRight size={14} weight="bold" />
+                    </span>
+                  </div>
+                  <p className="mt-2 max-w-[62ch] text-[15px] leading-7 text-muted">{project.desc}</p>
+                </a>
+              </motion.li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
   );
 }

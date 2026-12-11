@@ -1,32 +1,21 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
-import { Bricolage_Grotesque, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { Be_Vietnam_Pro } from 'next/font/google';
 
 import '../src/index.css';
 
-const display = Bricolage_Grotesque({
+// One family, made for Vietnamese: the poster caps (900), stickers (900 italic) and body all
+// come from Be Vietnam Pro, so diacritics stack cleanly at every size.
+const sans = Be_Vietnam_Pro({
   subsets: ['latin', 'latin-ext', 'vietnamese'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const sans = Inter_Tight({
-  subsets: ['latin', 'latin-ext', 'vietnamese'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
-  display: 'swap',
-});
-
-const fontVariables = `${display.variable} ${sans.variable} ${mono.variable}`;
+const fontVariables = sans.variable;
 
 const siteUrl = 'https://yangai.tech';
 
@@ -120,13 +109,13 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F4F3EF' },
-    { media: '(prefers-color-scheme: dark)', color: '#0D0D0F' },
+    { media: '(prefers-color-scheme: light)', color: '#F3EDE0' },
+    { media: '(prefers-color-scheme: dark)', color: '#16130F' },
   ],
 };
 
 // Set the theme before first paint to avoid a flash of the wrong mode.
-const themeInitScript = `(function(){try{var s=localStorage.getItem('yangai-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var t=s||(d?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`;
+const themeInitScript = `(function(){try{var q=new URLSearchParams(location.search).get('theme');var s=(q==='light'||q==='dark')?q:localStorage.getItem('yangai-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var t=s||(d?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`;
 
 const organizationSchema = {
   '@context': 'https://schema.org',

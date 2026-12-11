@@ -1,5 +1,23 @@
-﻿export const i18n = {
+export const i18n = {
   vi: {
+    flyer: {
+      heroTop: 'Web · App · AI',
+      heroBottom: 'Làm riêng cho bạn',
+      subline: 'Studio thiết kế & phát triển.',
+      sublineAccent: 'Mỗi thương hiệu một thế giới riêng.',
+      ticketTitle: 'Kể Yangai nghe bạn cần gì',
+      chips: ['Web, App, AI một nơi', 'Founder làm trực tiếp', 'Tiếng Việt & English', 'Zalo 0388 307 551'],
+      marquee: ['Website', 'Landing page', 'Web app', 'Mobile', 'AI workflow', 'Automation'],
+      stickers: { web: 'Web!', app: 'App!', ai: 'AI!', hello: 'Xin chào!', send: 'Gửi đi!' },
+      badge: 'Mỗi brand · một thế giới · ',
+      visit: 'Xem site',
+      tearTitle: 'Xé một tab, gọi Yangai',
+      tearNote: 'Gọi, nhắn Zalo, Facebook hay email đều được. Giang đọc trực tiếp.',
+      callLabel: 'Gọi',
+      shotsLabel: 'Tin nhắn thật từ khách hàng',
+      sent: 'Đã gửi!',
+      paraphrased: 'Tóm lược từ phản hồi thật của khách hàng',
+    },
     nav: {
       services: 'Năng lực',
       work: 'Dự án',
@@ -237,6 +255,24 @@
     },
   },
   en: {
+    flyer: {
+      heroTop: 'Web · App · AI',
+      heroBottom: 'Made yours',
+      subline: 'A design & build studio.',
+      sublineAccent: 'Every brand gets its own world.',
+      ticketTitle: 'Tell Yangai what you need',
+      chips: ['Web, app & AI in one place', 'Founder-led, hands-on', 'Vietnamese & English', 'Zalo 0388 307 551'],
+      marquee: ['Websites', 'Landing pages', 'Web apps', 'Mobile', 'AI workflows', 'Automation'],
+      stickers: { web: 'Web!', app: 'App!', ai: 'AI!', hello: 'Hello!', send: 'Send it!' },
+      badge: 'Every brand · its own world · ',
+      visit: 'Visit site',
+      tearTitle: 'Tear a tab, call Yangai',
+      tearNote: 'Call, Zalo, Facebook or email. Giang reads every message personally.',
+      callLabel: 'Call',
+      shotsLabel: 'Real messages from clients',
+      sent: 'Sent!',
+      paraphrased: 'Paraphrased from real client feedback',
+    },
     nav: {
       services: 'Capabilities',
       work: 'Work',
